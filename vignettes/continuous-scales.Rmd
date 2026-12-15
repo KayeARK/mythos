@@ -1,0 +1,33 @@
+---
+title: "Continuous colour scales"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Continuous colour scales}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+library(mythos)
+show_palette(mythos("Eos"), labels=FALSE)
+assess_continuous(mythos("Eos"), "sequential")
+assess_continuous(mythos("Scylla_Charybdis"), "diverging")
+assess_continuous(mythos("Helios_cyclic"), "cyclic")
+```
+
+Sequential scales have ordered lightness. Diverging scales have a light central value and distinguish opposing signs. Cyclic scales omit a duplicate endpoint; the plotting adapter wraps the upper phase endpoint to the first colour. For a 24-hour phase, wrap the data into [0,24) and set scale limits to c(0,24). Diverging limits should be symmetric around the meaningful reference value or the data transformed appropriately.
+
+```{r, eval=requireNamespace("ggplot2", quietly=TRUE)}
+library(ggplot2)
+ggplot(faithfuld, aes(waiting, eruptions, fill=density)) +
+  geom_raster() + scale_fill_mythos("Poseidon") + theme_minimal()
+```
+
+Design-point optimisation and dense RGB repair are separate. The former controls adjacent steps relative to the reference and uses a finite graph certificate. The latter targets quantised lightness order and opposing-arm/phase constraints; it need not maintain the same departure cap or step bounds. Reassess exported lookup tables; never treat a design-point certificate as a continuous-space guarantee.
+
+```{r, eval=FALSE}
+fit <- optimise_continuous(mythos("Eos", variant="original"),
+                           type="sequential", dense=TRUE)
+fit$dense_status
+fit$dense_metrics
+```

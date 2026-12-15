@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Mythos, please cite this software release."
+title: "Mythos: Fidelity-preserving colour palette optimisation for scientific visualisation in R"
+type: software
+authors:
+  - family-names: Kaye
+    given-names: Alex
+version: 0.8.1
+license: MIT

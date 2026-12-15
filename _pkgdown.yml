@@ -1,0 +1,22 @@
+url: https://kayeark.github.io/mythos/r/
+destination: docs/r
+template:
+  bootstrap: 5
+reference:
+- title: Palette catalogue
+  contents: [mythos, mythos_names, mythos_info, mythos_continuous, mythos_minimum, show_palette, simulate_palette]
+- title: Assessment and optimisation
+  contents: [assess_palette, optimise_palette, palette_frontier, assess_continuous, optimise_continuous, refine_display, refine_opposite, mythos_delta_e, compare_palettes]
+- title: ggplot2 scales
+  contents: [scale_colour_mythos]
+articles:
+- title: Guides
+  contents: [getting-started, minimum-change, continuous-scales]
+navbar:
+  structure:
+    left: [intro, reference, articles, gallery, news]
+    right: [github]
+  components:
+    gallery:
+      text: Palette gallery
+      href: https://kayeark.github.io/mythos/#gallery

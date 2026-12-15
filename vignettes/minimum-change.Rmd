@@ -1,0 +1,35 @@
+---
+title: "Minimum-change optimisation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Minimum-change optimisation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+library(mythos)
+p <- mythos("Dionysus", variant="original")
+compare_palettes(p, mythos("Dionysus"))
+```
+
+Let $d_i$ be the CIEDE2000 difference from the original position $i$. Minimise $\max_i d_i$, then $\sum_i d_i$, subject to pairwise separation across 31 viewing conditions and optional constraints on contrast, hue, fixed positions and lightness order.
+
+Each position has a finite candidate set. Compatibility edges encode pairwise requirements. Feasibility is monotone in the maximum permitted departure, allowing binary search; constraint propagation and branch-and-bound solve the finite problem. Certificates do not establish optimality over the entire sRGB space. An already feasible palette has zero minimum departure.
+
+```{r}
+x <- c("#000000", "#FFFFFF")
+fit <- optimise_palette(x, candidate_sets=as.list(x))
+fit[c("status", "colours", "primary_cert", "secondary_cert")]
+```
+
+```{r, eval=FALSE}
+fit <- optimise_palette(p, min_separation=10, max_departure=20,
+                        preserve_hue=TRUE, seed=621)
+if (fit$status=="ok") fit$metrics
+front <- palette_frontier(p, targets=c(5,8,10,15), seed=621)
+```
+
+A finite-domain infeasibility is not proof of RGB-space infeasibility. For white contrast 3:1, luminance cannot exceed 0.3 and CIELAB L* cannot exceed about 61.65. Very pale references necessarily require larger changes. The contrast lower bound is discussed in the archived research notes.
+
+All numerical thresholds are design choices. The absence of a human observer experiment precludes claiming that a threshold guarantees accessibility.

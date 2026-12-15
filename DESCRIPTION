@@ -1,0 +1,22 @@
+Package: mythos
+Type: Package
+Title: Fidelity-Preserving Colour Palettes for Scientific Visualisation
+Version: 0.8.1
+Authors@R: person("Alex", "Kaye", role = c("aut", "cre"), email = "Alexander.Kaye@warwick.ac.uk")
+Description: Provides mythology-inspired colour palettes with historical provenance,
+    together with native R tools for assessing and adapting existing palettes under
+    explicit perceptual fidelity constraints. Finite-candidate optimisation targets
+    minimum change for categorical, sequential, diverging and cyclic designs, with
+    colour vision simulations based on Machado et al. (2009)
+    <doi:10.1109/TVCG.2009.113> and CIEDE2000 colour differences based on
+    Sharma et al. (2005) <doi:10.1002/col.20070>. Includes display-grid
+    refinement, diagnostics and optional 'ggplot2' integration.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: grDevices, graphics, stats, utils
+Suggests: ggplot2 (>= 3.5.0), knitr, rmarkdown
+VignetteBuilder: knitr
+NeedsCompilation: no
+URL: https://github.com/KayeARK/mythos, https://kayeark.github.io/mythos/
+BugReports: https://github.com/KayeARK/mythos/issues

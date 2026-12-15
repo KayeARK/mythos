@@ -1,0 +1,5 @@
+bibentry(bibtype = "Manual",
+  title = "Mythos: Fidelity-Preserving Colour Palette Optimisation for Scientific Visualisation in R",
+  author = person("Alex", "Kaye"),
+  year = "2026", note = paste("R package version", meta$Version),
+  textVersion = paste("Kaye A (2026). Mythos: Fidelity-Preserving Colour Palette Optimisation for Scientific Visualisation in R. R package version", meta$Version))

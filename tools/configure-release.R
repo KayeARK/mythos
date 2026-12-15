@@ -1,0 +1,6 @@
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 2L || !grepl("^https://github[.]com/[^/]+/[^/]+$", args[1]) || !grepl("^https://[^ ]+$", args[2])) stop("Usage: Rscript tools/configure-release.R https://github.com/OWNER/mythos https://OWNER.github.io/mythos/")
+repo <- args[1]; site <- sub("/+$", "", args[2]); site <- paste0(site, "/")
+d <- readLines("DESCRIPTION"); d <- d[!grepl("^(URL|BugReports):", d)]; writeLines(c(d, paste0("URL: ", repo, ", ", site), paste0("BugReports: ", repo, "/issues")), "DESCRIPTION")
+y <- readLines("_pkgdown.yml"); y[grepl("^url:", y)] <- paste0("url: ", site, "r/"); y[grepl("^      href:", y)] <- paste0("      href: ", site, "#gallery"); writeLines(y, "_pkgdown.yml")
+cat("Configured actual repository and site URLs. Rebuild/check before release.\n")

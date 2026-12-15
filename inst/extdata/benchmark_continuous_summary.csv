@@ -1,0 +1,11 @@
+package,type,count,median_cv,strict_light,all_unique
+Mythos,cyclic,4,0.4002773306949262,0,4
+Mythos,diverging,7,0.3641635545078076,7,7
+Mythos,sequential,17,0.4735773803520342,17,17
+colorspace,diverging,3,0.3999112422946937,0,2
+colorspace,sequential,4,0.6894705464460982,0,1
+fishualize,sequential,3,0.7327548200474582,0,2
+scico,cyclic,4,0.503274725126172,0,2
+scico,diverging,4,0.4238433157220721,0,3
+scico,sequential,4,0.6160556599198739,0,0
+viridisLite,sequential,5,0.5156573030351341,2,3

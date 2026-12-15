@@ -1,0 +1,33 @@
+---
+title: "Getting started with Mythos"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with Mythos}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup}
+library(mythos)
+```
+
+Mythos provides 50 original palettes and ten derived continuous scales. Original colours are digital interpretations of classical literature, not reconstructed pigments. Source metadata includes a flag for editorially paraphrased where needed quotations.
+
+```{r}
+mythos_info("Dionysus")[, c("quote", "work", "location", "translator", "quote_status", "explanation")]
+show_palette(mythos("Dionysus", variant="original"), main="Original Dionysus")
+show_palette(mythos("Dionysus"), main="Minimum-change Dionysus")
+show_palette(mythos("Dionysus"), vision="deutan", main="Simulated deuteranopia")
+```
+
+A white-background variant is designed for lines and points; its minimum contrast is assessed in typical vision. Colour should not be the only means of conveying essential information.
+
+```{r}
+assess_palette(mythos("Athena", background="white"))$min_contrast
+```
+
+```{r, eval=requireNamespace("ggplot2", quietly=TRUE)}
+library(ggplot2)
+ggplot(iris, aes(Sepal.Length, Petal.Length, colour=Species, shape=Species)) +
+  geom_point(size=2) + scale_colour_mythos("Athena", background="white") + theme_classic()
+```
