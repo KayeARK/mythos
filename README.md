@@ -100,10 +100,10 @@ help(package = "mythos")
 browseVignettes("mythos")
 ```
 
-The repository includes tests for palette retrieval, colour measurements, independent solver parity and ggplot2 integration. See [VALIDATION.md](VALIDATION.md) for the recorded checks and their scope. Comparative benchmark summaries are in `inst/extdata/`.
+The repository includes tests for palette retrieval, colour measurements, independent solver parity and ggplot2 integration. See [VALIDATION.md](https://github.com/KayeARK/mythos/blob/main/VALIDATION.md) for the recorded checks and their scope. Comparative benchmark summaries are in `inst/extdata/`.
 
 The colour vision simulations use the model of [Machado et al. (2009)](https://doi.org/10.1109/TVCG.2009.113). Perceptual differences use the CIEDE2000 formulation described by [Sharma et al. (2005)](https://doi.org/10.1002/col.20070).
 
 ## Citation and licence
 
-Use `citation("mythos")` for the package citation. Mythos is distributed under the [MIT licence](LICENSE.md). Classical quotations retain their historical provenance; see [THIRD_PARTY.md](THIRD_PARTY.md) for attribution and rights information. The colours are modern interpretations, not historical reconstructions.
+Use `citation("mythos")` for the package citation. Mythos is distributed under the [MIT licence](https://github.com/KayeARK/mythos/blob/main/LICENSE.md). Classical quotations retain their historical provenance; see [THIRD_PARTY.md](https://github.com/KayeARK/mythos/blob/main/THIRD_PARTY.md) for attribution and rights information. The colours are modern interpretations, not historical reconstructions.
