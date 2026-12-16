@@ -1,4 +1,4 @@
-# mythos <img src="website/assets/mythos-logo.png" align="right" alt="Mythos logo" width="125" />
+# mythos <img src="https://raw.githubusercontent.com/KayeARK/mythos/main/website/assets/mythos-logo.png" align="right" alt="Mythos logo" width="125" />
 
 Mythos is an R package containing 60 colour palettes inspired by Greek and Roman mythology. Each palette is accompanied by a quotation or a summary of a passage from classical literature, with a short explanation of the choice of colours.
 
